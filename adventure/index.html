@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <base href="/my-bjj-career-demo/adventure/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="ブラジリアン柔術キャリア育成ゲーム MY BJJ CAREER（テストプレイ版）">
+  <meta name="theme-color" content="#F0F9FF">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MY BJJ CAREER">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>MY BJJ CAREER - 柔術キャリア育成</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F0F9FF;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #F0F9FF 0%, #E0F2FE 55%, #FFFFFF 100%);
+      color: #0F172A;
+      font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, sans-serif;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    .loading-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.25);
+      margin-bottom: 14px;
+    }
+    .loading-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+    .loading-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0284C7;
+      margin-bottom: 18px;
+    }
+    .loading-track {
+      width: 190px;
+      height: 6px;
+      border-radius: 999px;
+      background: #BAE6FD;
+      overflow: hidden;
+    }
+    .loading-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8, #0284C7);
+      animation: bjjLoadSlide 1.15s ease-in-out infinite;
+    }
+    @keyframes bjjLoadSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(240%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-badge">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+    <div class="loading-title">MY BJJ CAREER</div>
+    <div class="loading-sub">道場を開いています...</div>
+    <div class="loading-track"><div class="loading-bar"></div></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading-screen');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(function () { el.remove(); }, 350);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
